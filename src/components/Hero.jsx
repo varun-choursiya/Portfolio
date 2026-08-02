@@ -1,4 +1,4 @@
-import { ArrowRight, Download, Github, Sparkles, Terminal } from "lucide-react"
+import { ArrowRight, Download } from "lucide-react"
 import { content } from "../data/content.js"
 import SocialLinks from "./SocialLinks.jsx"
 import Stats from "./Stats.jsx"
@@ -17,7 +17,7 @@ export default function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
         {/* Left: Copy & Info */}
         <div className="order-2 md:order-1">
-          {/* Badge */}
+          {/* Status Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
@@ -75,79 +75,21 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: AI/ML Interactive Visual Card */}
+        {/* Right: Premium Portrait Image Container */}
         <div className="order-1 flex justify-center md:order-2">
-          <div className="relative w-full max-w-md">
-            {/* Ambient Card Glow */}
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 to-primary/10 blur-xl opacity-75" />
-
-            <div className="relative rounded-3xl border border-border bg-surface p-6 shadow-2xl">
-              {/* Header pill */}
-              <div className="flex items-center justify-between border-b border-border pb-4">
-                <div className="flex items-center gap-2">
-                  <div className="flex gap-1.5">
-                    <span className="h-3 w-3 rounded-full bg-red-500/80" />
-                    <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                    <span className="h-3 w-3 rounded-full bg-green-500/80" />
-                  </div>
-                  <span className="ml-2 font-mono text-xs text-muted flex items-center gap-1">
-                    <Terminal size={12} className="text-primary" /> varun_portfolio.py
-                  </span>
-                </div>
-                <span className="rounded-md bg-primary/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary">
-                  AI / ML ENTHUSIAST
-                </span>
-              </div>
-
-              {/* Code snippet / profile summary graphic */}
-              <div className="mt-4 space-y-3 font-mono text-xs">
-                <div className="rounded-xl border border-border/80 bg-card p-4 text-muted">
-                  <p className="text-primary font-semibold">class VarunChoursiya:</p>
-                  <p className="pl-4 text-foreground/90 mt-1">
-                    degree = <span className="text-primary">&quot;B.Tech CSE 2026&quot;</span>
-                  </p>
-                  <p className="pl-4 text-foreground/90">
-                    cgpa = <span className="text-primary">7.88</span>
-                  </p>
-                  <p className="pl-4 text-foreground/90">
-                    core_skills = [
-                  </p>
-                  <p className="pl-8 text-muted">
-                    &quot;Deep Learning&quot;, &quot;Generative AI&quot;,
-                  </p>
-                  <p className="pl-8 text-muted">
-                    &quot;Power BI&quot;, &quot;React.js&quot;, &quot;Python&quot;
-                  </p>
-                  <p className="pl-4 text-foreground/90">]</p>
-                  <p className="pl-4 text-primary font-semibold mt-1">def get_status():</p>
-                  <p className="pl-8 text-foreground/90">
-                    return <span className="text-primary">&quot;Ready for Impact 🚀&quot;</span>
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating feature pills */}
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
-                    <Sparkles size={16} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-foreground">GenAI & LLMs</p>
-                    <p className="text-[10px] text-muted">Gemini & OpenAI</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
-                    <Terminal size={16} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-foreground">Computer Vision</p>
-                    <p className="text-[10px] text-muted">OpenCV & CNNs</p>
-                  </div>
-                </div>
-              </div>
+          <div className="group relative w-full max-w-sm sm:max-w-md">
+            {/* Ambient primary glow behind frame */}
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-primary/40 via-primary/20 to-transparent opacity-70 blur-xl transition-all duration-500 group-hover:opacity-100" />
+            
+            {/* Frame container */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-border/80 bg-surface shadow-2xl transition-all duration-500 group-hover:border-primary/50">
+              <img
+                src={hero.image || "/portrait.jpg"}
+                alt={hero.imageAlt}
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              {/* Soft bottom vignette overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-60" />
             </div>
           </div>
         </div>

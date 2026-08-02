@@ -1,6 +1,12 @@
-import { ArrowUpRight, Github, Calendar, CheckCircle2, FolderGit2 } from "lucide-react"
+import { ArrowUpRight, Github, Calendar, CheckCircle2, FolderGit2, Info } from "lucide-react"
 import { content } from "../data/content.js"
 import SectionHeading from "./SectionHeading.jsx"
+
+/* ============================================================================
+ * FEATURED PROJECTS COMPONENT
+ * All project items are driven automatically by `content.portfolio.projects` in:
+ * file:///e:/Portfolio/src/data/content.js
+ * ============================================================================ */
 
 export default function Portfolio() {
   const { portfolio } = content
@@ -14,7 +20,8 @@ export default function Portfolio() {
           subtitle={portfolio.subtitle}
         />
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Projects Grid */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {portfolio.projects.map((project) => (
             <article
               key={project.title}
@@ -77,7 +84,7 @@ export default function Portfolio() {
                 <a
                   href={project.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card py-2.5 text-xs font-semibold text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-foreground"
                 >
                   <Github size={15} />

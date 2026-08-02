@@ -8,13 +8,13 @@ export default function Navbar() {
   return (
     <header className="relative z-20">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        {/* Brand */}
-        <a href="#home" className="text-2xl font-extrabold tracking-tight text-primary">
+        {/* Brand Logo with generous right margin for spacing */}
+        <a href="#home" className="text-2xl font-extrabold tracking-tight text-primary mr-8 lg:mr-16 shrink-0">
           {content.brand}
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-7 lg:gap-8 lg:flex mr-auto">
           {content.nav.map((item, index) => (
             <li key={item.label}>
               <a
