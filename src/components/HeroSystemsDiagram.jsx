@@ -4,7 +4,7 @@
 export default function HeroSystemsDiagram() {
   return (
     <figure
-      className="relative overflow-hidden rounded-xl border border-border bg-surface p-6 sm:p-8"
+      className="relative overflow-hidden rounded-xl border border-border-strong/80 bg-surface/75 p-6 backdrop-blur-md sm:p-8"
       aria-label="Diagram illustrating an applied machine learning workflow from raw data through evaluation and containerized serving"
     >
       <div className="flex items-center justify-between border-b border-border pb-4">

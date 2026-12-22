@@ -13,7 +13,7 @@ export default function About() {
           {/* Portrait */}
           <div className="lg:col-span-4">
             <div className="mx-auto max-w-xs overflow-hidden rounded-xl border border-border bg-surface lg:mx-0">
-              <div className="aspect-[4/5] w-full overflow-hidden">
+              <div className="aspect-square w-full overflow-hidden">
                 <img
                   src={about.portrait}
                   alt={about.portraitAlt}

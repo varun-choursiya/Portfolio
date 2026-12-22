@@ -10,6 +10,7 @@ import {
   Send,
 } from "lucide-react"
 import { site } from "../data/site.js"
+import CubeBackground3D from "./CubeBackground3D.jsx"
 import SectionHeading from "./SectionHeading.jsx"
 
 const iconMap = {
@@ -37,6 +38,8 @@ function buildMailtoHref(name, email, message) {
   )
   return `mailto:${site.email}?subject=${subject}&body=${body}`
 }
+
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/contact"
 
 export default function Contact() {
   const { contact } = site
@@ -86,9 +89,12 @@ export default function Contact() {
     setFeedback("")
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
@@ -112,10 +118,16 @@ export default function Contact() {
         return
       }
 
-      // Be strictly honest: only show full success if email delivery is actually confirmed.
-      if (data?.delivered === true) {
+      // Support both custom /api/contact (`delivered: true`) and external form
+      // services configured via VITE_CONTACT_ENDPOINT (`ok: true` / `success: true`).
+      const delivered =
+        data?.delivered === true ||
+        (CONTACT_ENDPOINT !== "/api/contact" &&
+          (data?.ok === true || data?.success === true || res.ok))
+
+      if (delivered) {
         setStatus("success")
-        setFeedback(data.message || "Your message has been delivered. I'll reply soon.")
+        setFeedback(data?.message || "Your message has been delivered. I'll reply soon.")
         setForm({ name: "", email: "", message: "" })
       } else {
         setStatus("unavailable")
@@ -135,8 +147,20 @@ export default function Contact() {
   const mailtoFallback = buildMailtoHref(form.name.trim(), form.email.trim(), form.message.trim())
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-20 md:py-24">
+      {/* Subtle slower echo of the 3D cube in the Contact section */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <CubeBackground3D
+          className="absolute -left-[180px] bottom-[-140px] h-[460px] w-[460px] opacity-30 lg:opacity-45"
+          scale={0.95}
+          speed={0.55}
+          interactive={false}
+          accentStrength={0.7}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
         <SectionHeading
           index="10"
           eyebrow={contact.eyebrow}

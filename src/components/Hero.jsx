@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Download, Github } from "lucide-react"
 import { site } from "../data/site.js"
 import { Link } from "../lib/router.jsx"
+import CubeBackground3D from "./CubeBackground3D.jsx"
 import HeroSystemsDiagram from "./HeroSystemsDiagram.jsx"
 
 export default function Hero() {
@@ -9,9 +10,29 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative border-b border-border py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden border-b border-border py-16 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10">
+      {/* Ambient Resend-inspired 3D rotating segmented cube background */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        {/* Subtle grid fading out from center-right */}
+        <div className="editorial-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_75%_at_70%_45%,black,transparent)]" />
+        {/* Soft sage atmospheric depth behind the cube */}
+        <div className="absolute right-[8%] top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-primary/[0.06] blur-[100px]" />
+        {/* 3D animated cube */}
+        <CubeBackground3D
+          className="absolute -right-[140px] top-1/2 h-[540px] w-[540px] -translate-y-1/2 opacity-40 sm:-right-[90px] sm:h-[620px] sm:w-[620px] sm:opacity-65 lg:-right-[40px] lg:h-[720px] lg:w-[720px] lg:opacity-90"
+          scale={1.08}
+          speed={0.95}
+          accentStrength={1}
+        />
+        {/* Left-to-right vignette so headline copy always stays crisp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent lg:via-background/50" />
+      </div>
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10">
         {/* Copy column */}
         <div className="lg:col-span-7">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary sm:text-xs">
