@@ -1,76 +1,65 @@
-import { GraduationCap, Award, BookOpen, Calendar, MapPin, CheckCircle2 } from "lucide-react"
-import { content } from "../data/content.js"
+import { Calendar, GraduationCap } from "lucide-react"
+import { site } from "../data/site.js"
 import SectionHeading from "./SectionHeading.jsx"
 
 export default function Education() {
-  const { education } = content
-
-  if (!education) return null
+  const { education } = site
 
   return (
-    <section id="education" className="scroll-mt-24 border-t border-border py-20 md:py-28">
+    <section id="education" className="scroll-mt-20 border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
+          index="09"
           eyebrow={education.eyebrow}
           title={education.title}
-          subtitle="Academic qualifications, CGPA benchmarks, and core Computer Science coursework."
         />
 
-        <div className="mt-14 max-w-3xl mx-auto">
-          <div className="relative rounded-3xl border border-border bg-surface p-8 shadow-2xl overflow-hidden">
-            {/* Background Icon Watermark */}
-            <div className="absolute top-0 right-0 p-6 text-primary/10 pointer-events-none">
-              <GraduationCap size={120} />
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-6">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
-                  <GraduationCap size={14} /> Bachelor of Technology (B.Tech)
-                </span>
-                <h3 className="mt-3 text-2xl font-extrabold text-foreground">
-                  {education.degree}
-                </h3>
-                <p className="mt-1 text-base font-semibold text-primary">
-                  {education.institution}
-                </p>
-              </div>
-
-              <div className="shrink-0 flex sm:flex-col items-end justify-between gap-2">
-                <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-extrabold text-foreground shadow-md shadow-primary/20">
-                  CGPA: {education.cgpa}
-                </span>
-                <span className="flex items-center gap-1 text-xs text-muted">
-                  <Calendar size={13} /> {education.duration}
+        <div className="mt-10 rounded-xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2 text-primary">
+                <GraduationCap size={16} aria-hidden="true" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
+                  Undergraduate Degree
                 </span>
               </div>
-            </div>
-
-            {education.summary && (
-              <p className="mt-6 text-sm leading-relaxed text-muted">
-                {education.summary}
+              <h3 className="mt-2.5 text-xl font-semibold text-foreground sm:text-2xl">
+                {education.degree}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-muted">
+                {education.institution}
               </p>
-            )}
+            </div>
 
-            {/* Coursework list */}
-            {education.coursework && (
-              <div className="mt-6 pt-6 border-t border-border/60">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-2 mb-3">
-                  <BookOpen size={14} className="text-primary" /> Key Specialized Coursework
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {education.coursework.map((course) => (
-                    <span
-                      key={course}
-                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50"
-                    >
-                      <CheckCircle2 size={13} className="text-primary" />
-                      {course}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-2.5 sm:flex-col sm:items-end">
+              <span className="rounded border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs font-semibold text-primary">
+                CGPA {education.cgpa}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-subtle">
+                <Calendar size={12} aria-hidden="true" />
+                {education.duration}
+              </span>
+            </div>
+          </div>
+
+          <p className="mt-5 max-w-prose text-sm leading-relaxed text-muted">
+            {education.summary}
+          </p>
+
+          <div className="mt-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+              Relevant Coursework
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {education.coursework.map((course) => (
+                <li
+                  key={course}
+                  className="rounded border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground/90"
+                >
+                  {course}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

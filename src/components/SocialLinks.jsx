@@ -1,40 +1,35 @@
-import { Github, Linkedin, Mail, Phone } from "lucide-react"
-import { content } from "../data/content.js"
+import { Github, Linkedin, Mail } from "lucide-react"
+import { site } from "../data/site.js"
 
-// Maps the `icon` string from content.js to an actual icon element.
-function Icon({ name }) {
-  const size = 18
-  switch (name) {
-    case "github":
-      return <Github size={size} aria-hidden="true" />
-    case "linkedin":
-      return <Linkedin size={size} aria-hidden="true" />
-    case "mail":
-      return <Mail size={size} aria-hidden="true" />
-    case "phone":
-      return <Phone size={size} aria-hidden="true" />
-    default:
-      return null
-  }
+const iconMap = {
+  github: Github,
+  linkedin: Linkedin,
+  mail: Mail,
 }
 
-export default function SocialLinks() {
+export default function SocialLinks({ compact = false }) {
   return (
-    <ul className="flex flex-wrap items-center gap-3">
-      {content.socials.map((social) => (
-        <li key={social.label}>
-          <a
-            href={social.href}
-            target="_blank"
-            rel="noopener"
-            aria-label={social.label}
-            title={social.label}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:text-primary hover:scale-105"
-          >
-            <Icon name={social.icon} />
-          </a>
-        </li>
-      ))}
+    <ul className="flex flex-wrap items-center gap-2.5">
+      {site.socials.map((social) => {
+        const Icon = iconMap[social.icon]
+        if (!Icon) return null
+        const isExternal = social.href.startsWith("http")
+        return (
+          <li key={social.label}>
+            <a
+              href={social.href}
+              {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              aria-label={social.label}
+              title={social.label}
+              className={`flex items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-primary/60 hover:text-primary ${
+                compact ? "h-9 w-9" : "h-10 w-10"
+              }`}
+            >
+              <Icon size={compact ? 16 : 18} aria-hidden="true" />
+            </a>
+          </li>
+        )
+      })}
     </ul>
   )
 }

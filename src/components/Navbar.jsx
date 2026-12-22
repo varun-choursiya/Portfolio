@@ -1,95 +1,120 @@
-import { useState } from "react"
-import { Menu, X, Download } from "lucide-react"
-import { content } from "../data/content.js"
+import { useEffect, useState } from "react"
+import { Download, Menu, X } from "lucide-react"
+import { site } from "../data/site.js"
+import { Link, useRouter } from "../lib/router.jsx"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { path, hash } = useRouter()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  function isActive(href) {
+    if (href.startsWith("/#")) {
+      return path === "/" && hash === href.slice(1)
+    }
+    return path === href || path.startsWith(`${href}/`)
+  }
 
   return (
-    <header className="relative z-20">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        {/* Brand Logo with generous right margin for spacing */}
-        <a href="#home" className="text-2xl font-extrabold tracking-tight text-primary mr-8 lg:mr-16 shrink-0">
-          {content.brand}
-        </a>
+    <header
+      className={`sticky top-0 z-30 border-b transition-colors ${
+        scrolled
+          ? "border-border bg-background/90 backdrop-blur-md"
+          : "border-transparent bg-background/80 backdrop-blur-sm"
+      }`}
+    >
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4"
+      >
+        <Link
+          to="/"
+          className="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded border border-primary/40 bg-primary/10 font-mono text-xs font-semibold text-primary">
+            {site.brandShort}
+          </span>
+          <span className="font-display">{site.brand}</span>
+        </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-7 lg:gap-8 lg:flex mr-auto">
-          {content.nav.map((item, index) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                className={`text-sm transition-colors hover:text-primary ${
-                  index === 0 ? "text-primary font-semibold" : "text-muted"
+        <ul className="hidden items-center gap-5 lg:flex">
+          {site.nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                to={item.href}
+                className={`text-xs font-medium tracking-wide transition-colors hover:text-primary ${
+                  isActive(item.href) ? "text-primary" : "text-muted"
                 }`}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
-        {/* Desktop CTAs */}
+        {/* Desktop resume CTA */}
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="/Varun_Choursiya_Resume.pdf"
+            href={site.resumePath}
             download="Varun_Choursiya_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-5 py-2 text-xs font-semibold text-foreground transition-all duration-300 hover:border-primary hover:text-primary"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
           >
-            <Download size={14} />
-            Download CV
-          </a>
-          <a
-            href={content.headerCta.href}
-            className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-primary-hover shadow-md shadow-primary/20"
-          >
-            {content.headerCta.label}
+            <Download size={13} aria-hidden="true" />
+            Resume
           </a>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
-          className="text-foreground md:hidden"
+          aria-controls="mobile-nav"
+          className="rounded-md border border-border bg-surface p-2 text-foreground transition-colors hover:border-primary/60 lg:hidden"
         >
-          {open ? <X size={26} /> : <Menu size={26} />}
+          {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu drawer */}
       {open && (
-        <div className="mx-auto max-w-6xl px-6 pb-6 md:hidden">
-          <ul className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6">
-            {content.nav.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
+        <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
+          <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
+            {site.nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
                   onClick={() => setOpen(false)}
-                  className="text-sm text-muted transition-colors hover:text-primary"
+                  className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-surface hover:text-primary ${
+                    isActive(item.href) ? "bg-surface text-primary" : "text-muted"
+                  }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
-            <li className="pt-2 flex flex-col gap-2">
+            <li className="mt-2 border-t border-border pt-3">
               <a
-                href="/Varun_Choursiya_Resume.pdf"
+                href={site.resumePath}
                 download="Varun_Choursiya_Resume.pdf"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-2.5 text-sm font-semibold text-foreground"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
               >
-                <Download size={16} />
-                Download CV
-              </a>
-              <a
-                href={content.headerCta.href}
-                onClick={() => setOpen(false)}
-                className="inline-block text-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-primary-hover"
-              >
-                {content.headerCta.label}
+                <Download size={15} aria-hidden="true" />
+                Download Resume
               </a>
             </li>
           </ul>

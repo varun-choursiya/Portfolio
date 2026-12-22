@@ -6,10 +6,9 @@ from urllib.parse import urlparse
 # Profile data API
 PROFILE_DATA = {
     "name": "Varun Choursiya",
-    "title": "AI/ML Developer & Data Analyst",
+    "title": "Machine Learning Engineer | AI/ML Systems Builder",
     "email": "chourasiavarun16@gmail.com",
-    "phone": "+91 9303628140",
-    "location": "Indore, MP, India",
+    "location": "Indore, Madhya Pradesh, India",
     "degree": "B.Tech CSE (2022-2026)",
     "cgpa": "7.88 / 10",
     "github": "https://github.com/varun-choursiya",
@@ -76,7 +75,8 @@ class PortfolioAPIHandler(BaseHTTPRequestHandler):
 
                 self._send_response({
                     "success": True,
-                    "message": f"Thank you {name}! Your message has been received.",
+                    "delivered": False,
+                    "message": "Your message was recorded in local memory only; email delivery is not configured.",
                     "entry": contact_entry
                 })
             except Exception as e:

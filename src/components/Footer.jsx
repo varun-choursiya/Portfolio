@@ -1,35 +1,44 @@
-import { content } from "../data/content.js"
+import { site } from "../data/site.js"
+import { Link } from "../lib/router.jsx"
 import SocialLinks from "./SocialLinks.jsx"
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-border py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
-        <a href="#home" className="text-xl font-extrabold tracking-tight text-primary">
-          {content.brand}
-        </a>
+    <footer className="border-t border-border bg-background py-12">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <Link to="/" className="font-display text-base font-semibold text-foreground hover:text-primary">
+              {site.brand}
+            </Link>
+            <p className="mt-1.5 text-xs text-subtle">{site.footer.tagline}</p>
+          </div>
 
-        <ul className="flex flex-wrap items-center justify-center gap-6">
-          {content.nav.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                className="text-sm text-muted transition-colors hover:text-primary"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {site.nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  className="text-xs text-muted transition-colors hover:text-primary"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-        <SocialLinks />
+          <SocialLinks compact />
+        </div>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-border pt-6 font-mono text-[11px] text-subtle sm:flex-row sm:items-center">
+          <p>
+            &copy; {year} {site.footer.copyright}
+          </p>
+          <p>{site.location}</p>
+        </div>
       </div>
-
-      <p className="mt-8 text-center text-xs text-muted">
-        &copy; {year} {content.footer.text}
-      </p>
     </footer>
   )
 }
