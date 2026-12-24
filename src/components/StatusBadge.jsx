@@ -2,10 +2,12 @@ const styles = {
   Completed: "border-primary/40 bg-primary/10 text-primary",
   Deployed: "border-primary/40 bg-primary/10 text-primary",
   Published: "border-primary/40 bg-primary/10 text-primary",
-  "In Progress": "border-amber/40 bg-amber/10 text-amber",
-  "In Development": "border-amber/40 bg-amber/10 text-amber",
-  Exploring: "border-border-strong bg-card text-foreground/85",
+  "In Progress": "border-violet/40 bg-violet/10 text-violet",
+  "In Development": "border-violet/40 bg-violet/10 text-violet",
+  Prototype: "border-border-strong bg-card text-silver",
+  Exploring: "border-primary/30 bg-card text-silver",
   Planned: "border-border bg-card text-muted",
+  Draft: "border-border bg-card text-muted",
   Archived: "border-border bg-card text-subtle",
 }
 

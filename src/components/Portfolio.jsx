@@ -1,29 +1,30 @@
 import { Archive, ArrowRight, ArrowUpRight, Github } from "lucide-react"
-import { archivedProjects, projects } from "../data/projects.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
 import { Link } from "../lib/router.jsx"
 import ProjectCover from "./ProjectCover.jsx"
 import SectionHeading from "./SectionHeading.jsx"
 import StatusBadge from "./StatusBadge.jsx"
 
 export default function Portfolio() {
+  const { data } = usePortfolio()
+  const projects = data.projects || []
+  const archivedProjects = data.archivedProjects || []
   return (
     <section id="projects" className="scroll-mt-20 border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           index="03"
           eyebrow="Featured Projects"
-          title="Selected Engineering Work"
-          subtitle="Applications and ML systems spanning full-stack engineering, mobile development, MLOps, generative AI, and developer tooling."
+          title="Engineering Case Studies"
+          subtitle="Selected software, ML, and developer-tool projects. Deployed systems, prototypes, and drafts are clearly distinguished."
         />
 
         {/* Featured Projects Grid */}
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, idx) => (
+          {projects.map((project) => (
             <article
               key={project.slug}
-              className={`group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/50 ${
-                idx === 0 ? "md:col-span-2 lg:col-span-2" : ""
-              }`}
+              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/50"
             >
               <div>
                 <Link to={`/projects/${project.slug}`} className="block">
@@ -32,13 +33,13 @@ export default function Portfolio() {
 
                 <div className="p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">
+                    <span className="font-mono text-[10.5px] uppercase tracking-wider text-subtle">
                       {project.category}
                     </span>
                     <StatusBadge status={project.status} />
                   </div>
 
-                  <h3 className="mt-3 text-xl font-semibold text-foreground transition-colors group-hover:text-primary">
+                  <h3 className="mt-3 text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
                     <Link to={`/projects/${project.slug}`}>{project.title}</Link>
                   </h3>
 
@@ -46,12 +47,17 @@ export default function Portfolio() {
                     {project.tagline}
                   </p>
 
-                  {/* Compact verified metrics preview for Customer Churn Prediction */}
+                  {project.kind && project.kind !== project.status && (
+                    <p className="mt-3 font-mono text-[10.5px] text-subtle">
+                      Stage: <span className="text-silver">{project.kind}</span>
+                    </p>
+                  )}
+
                   {project.metrics?.values && (
                     <dl className="mt-4 grid grid-cols-3 gap-2 rounded-lg border border-border bg-card p-3">
                       {project.metrics.values.slice(0, 3).map((m) => (
                         <div key={m.label}>
-                          <dt className="font-mono text-[10px] uppercase tracking-wider text-subtle">
+                          <dt className="font-mono text-[9.5px] uppercase tracking-wider text-subtle">
                             {m.label}
                           </dt>
                           <dd className="mt-0.5 font-mono text-xs font-semibold text-primary">
@@ -65,23 +71,25 @@ export default function Portfolio() {
               </div>
 
               <div className="border-t border-border px-6 py-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-border bg-card px-2 py-0.5 font-mono text-[10.5px] text-muted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.stack.length > 5 && (
-                    <span className="rounded border border-border bg-card px-2 py-0.5 font-mono text-[10.5px] text-subtle">
-                      +{project.stack.length - 5}
-                    </span>
-                  )}
-                </div>
+                {project.stack.length > 0 && (
+                  <div className="mb-4 flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-border bg-card px-2 py-0.5 font-mono text-[10.5px] text-muted"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.stack.length > 4 && (
+                      <span className="rounded border border-border bg-card px-2 py-0.5 font-mono text-[10.5px] text-subtle">
+                        +{project.stack.length - 4}
+                      </span>
+                    )}
+                  </div>
+                )}
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <Link
                     to={`/projects/${project.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
@@ -120,13 +128,13 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Older Projects / Archived Work */}
+        {/* Archived Work */}
         {archivedProjects.length > 0 && (
           <div className="mt-16 border-t border-border pt-10">
             <div className="flex items-center gap-2.5 text-subtle">
               <Archive size={15} aria-hidden="true" />
               <h3 className="font-mono text-xs uppercase tracking-[0.16em]">
-                Older Projects / Archived Work
+                Archived / Older Projects
               </h3>
             </div>
 

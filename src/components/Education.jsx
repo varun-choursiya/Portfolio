@@ -1,15 +1,15 @@
 import { Calendar, GraduationCap } from "lucide-react"
-import { site } from "../data/site.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
 import SectionHeading from "./SectionHeading.jsx"
 
 export default function Education() {
-  const { education } = site
+  const { data } = usePortfolio()
+  const education = data.education
 
   return (
     <section id="education" className="scroll-mt-20 border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="09"
           eyebrow={education.eyebrow}
           title={education.title}
         />

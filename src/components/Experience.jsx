@@ -1,20 +1,23 @@
 import { Briefcase, Calendar, CheckCircle2 } from "lucide-react"
 import { experienceData } from "../data/recognition.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
 import SectionHeading from "./SectionHeading.jsx"
 
 export default function Experience() {
+  const { data } = usePortfolio()
+  const items = data.experience || []
   return (
     <section id="experience" className="scroll-mt-20 border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           index="07"
-          eyebrow={experienceData.eyebrow}
+          eyebrow="Experience & Recognition"
           title={experienceData.title}
           subtitle={experienceData.subtitle}
         />
 
         <div className="mt-10 space-y-5">
-          {experienceData.items.map((item) => (
+          {items.map((item) => (
             <article
               key={`${item.organization}-${item.period}`}
               className="rounded-xl border border-border bg-surface p-6 sm:p-8"

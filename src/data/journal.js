@@ -1,62 +1,98 @@
 // ============================================================================
-// ENGINEERING JOURNAL — TECHNICAL WRITING & IMPLEMENTATION BREAKDOWNS
-// Add articles to `articles` below. Code blocks and structured sections render
-// cleanly on `/journal/:slug`.
+// PUBLICATIONS — VERIFIED HASHNODE INTEGRATION & TECHNICAL WRITING
+// Preserves Hashnode as the original canonical source (no copied articles).
+// Supports multiple publications, series, and future articles cleanly.
+// `/journal` remains a backward-compatible alias for `/publications`.
 // ============================================================================
 
-export const journalCategories = [
+export const publicationCategories = [
   "Machine Learning",
-  "Deep Learning",
-  "Generative AI",
+  "Python Engineering",
   "MLOps",
-  "Backend Engineering",
-  "Data Science",
-  "Engineering Lessons",
+  "AI & LLM Engineering",
+  "Software Architecture",
 ]
 
-export const journalData = {
-  eyebrow: "Engineering Journal",
-  title: "Technical Writing & Field Notes",
-  subtitle:
-    "Implementation breakdowns, evaluation notes, architecture decisions, and engineering lessons drawn from real projects. Articles will be published here as drafts are finalized.",
+// Backwards-compatible alias
+export const journalCategories = publicationCategories
 
-  // Published articles go here.
-  // Empty state is displayed intentionally until real articles are written.
-  articles: [
-    /*
-    // ARTICLE TEMPLATE — copy and populate with your own writing:
+export const publicationsData = {
+  eyebrow: "Publications",
+  title: "Technical Writing & Beyond The Model",
+  subtitle:
+    "Published engineering articles on Hashnode covering machine learning in practice, model evaluation, Python systems, and containerized deployment.",
+
+  // Primary external publication
+  publication: {
+    name: "Beyond The Model",
+    platform: "Hashnode",
+    author: "Varun Choursiya",
+    url: "https://varunstechnotes.hashnode.dev/",
+  },
+
+  // Series registry — add new series here as writing expands
+  series: [
     {
-      slug: "random-forest-churn-tradeoffs",
-      title: "Evaluating a Churn Classifier Beyond Accuracy",
-      description: "Notes on precision, recall, and ROC-AUC from building the Customer Churn Prediction service.",
-      category: "Machine Learning",
-      date: "2026-12-21",
-      readingTime: "6 min read",
-      coverImage: null,
-      tags: ["Scikit-learn", "Evaluation", "FastAPI"],
-      relatedProjects: ["customer-churn-prediction"],
-      githubLinks: [],
-      // Structured markdown-like blocks supported by the article reader:
-      // { type: "heading", level: 2 | 3, text: "..." }
-      // { type: "paragraph", text: "..." }
-      // { type: "list", items: ["..."] }
-      // { type: "code", language: "python", filename: "eval.py", code: "..." }
-      // { type: "callout", title: "Note", text: "..." }
-      // { type: "diagram", caption: "...", content: "ASCII or text flow diagram" }
-      content: [
-        { type: "paragraph", text: "Write your real technical notes here." },
-      ],
+      slug: "machine-learning-in-practice",
+      name: "Machine Learning in Practice",
+      publication: "Beyond The Model",
+      url: "https://varunstechnotes.hashnode.dev/series/machine-learning-in-practice",
+      description:
+        "A practical journey through Machine Learning, from understanding fundamental concepts and building predictive models to deploying real-world ML applications. Explore projects, experiments, technical challenges, and lessons learned along the way.",
     },
-    */
+  ],
+
+  // Verified published articles (external links preserve Hashnode as source of truth)
+  articles: [
+    {
+      slug: "building-an-end-to-end-customer-churn-prediction-system-using-machine-learning-and-docker",
+      title:
+        "Building an End-to-End Customer Churn Prediction System Using Machine Learning and Docker",
+      summary:
+        "A practical walkthrough exploring how to frame customer churn prediction, train and evaluate a classification model, expose predictions behind an API, and package the system with Docker.",
+      description:
+        "A practical walkthrough exploring how to frame customer churn prediction, train and evaluate a classification model, expose predictions behind an API, and package the system with Docker.",
+      publication: "Beyond The Model",
+      publicationUrl: "https://varunstechnotes.hashnode.dev/",
+      platform: "Hashnode",
+      author: "Varun Choursiya",
+      series: "Machine Learning in Practice",
+      seriesUrl: "https://varunstechnotes.hashnode.dev/series/machine-learning-in-practice",
+      part: 1,
+      totalParts: 1,
+      category: "Machine Learning",
+      categories: ["Machine Learning", "MLOps"],
+      date: "December 21, 2026",
+      dateLabel: "Updated Dec 21, 2026",
+      isoDate: "2026-12-21",
+      readingTime: "5 min read",
+      externalUrl:
+        "https://varunstechnotes.hashnode.dev/building-an-end-to-end-customer-churn-prediction-system-using-machine-learning-and-docker",
+      coverImage: null, // Uses editorial PublicationCover SVG (no custom cover on Hashnode yet)
+      tags: ["Machine Learning", "Docker", "MLOps", "Customer Churn"],
+      relatedProjects: ["customer-churn-prediction"],
+    },
   ],
 
   upcomingDraftTopics: [
-    "Precision vs. recall trade-offs from Customer Churn Prediction",
-    "Containerizing FastAPI + Streamlit with Docker Compose",
-    "Implementation lessons from LinkBrandAI and CODERING",
+    "More entries in the Machine Learning in Practice series",
+    "Python engineering and API design notes",
+    "Lessons from building LinkBrandAI and CODERING",
   ],
 }
 
-export function getArticleBySlug(slug) {
-  return journalData.articles.find((a) => a.slug === slug) ?? null
+export const journalData = publicationsData
+
+export function matchesPublicationCategory(article, category) {
+  if (category === "All") return true
+  if (Array.isArray(article.categories)) {
+    return article.categories.includes(category)
+  }
+  return article.category === category
 }
+
+export function getPublicationBySlug(slug) {
+  return publicationsData.articles.find((a) => a.slug === slug) ?? null
+}
+
+export const getArticleBySlug = getPublicationBySlug

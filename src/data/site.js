@@ -1,11 +1,13 @@
 // ============================================================================
 // SITE CONFIGURATION & PROFILE DATA — VARUN CHOURSIYA
-// Single editable module for positioning, navigation, education, and contact.
+// Single editable source for positioning, navigation, education, and contact.
 // ============================================================================
 
 export const site = {
   brand: "Varun Choursiya",
   brandShort: "VC",
+  roleTitle: "Python Developer | AI/ML Engineer | Software Developer",
+  positioning: "Building practical software, intelligent systems, and open-source solutions.",
   domain: "https://www.varunchoursiya.dev",
   githubUsername: "varun-choursiya",
   githubUrl: "https://github.com/varun-choursiya",
@@ -15,66 +17,56 @@ export const site = {
   resumePath: "/Varun_Choursiya_Resume.pdf",
 
   nav: [
-    { label: "About", href: "/#about" },
-    { label: "Skills", href: "/#skills" },
-    { label: "Projects", href: "/#projects" },
-    { label: "Research", href: "/#research" },
-    { label: "Journal", href: "/#journal" },
-    { label: "Open Source", href: "/#open-source" },
-    { label: "Experience", href: "/#experience" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Home", href: "/#home", sectionId: "home" },
+    { label: "About", href: "/#about", sectionId: "about" },
+    { label: "Projects", href: "/#projects", sectionId: "projects" },
+    { label: "Open Source", href: "/#open-source", sectionId: "open-source" },
+    { label: "Publications", href: "/#publications", sectionId: "publications" },
+    { label: "Contact", href: "/#contact", sectionId: "contact" },
   ],
 
   hero: {
-    eyebrow: "Machine Learning Engineer · AI/ML Systems Builder · Applied AI Research Enthusiast",
-    headline: "Building Intelligent Systems. Exploring What Comes Next.",
+    name: "Varun Choursiya",
+    title: "Python Developer | AI/ML Engineer | Software Developer",
+    headline: "Building Intelligent Systems. Engineering Practical Solutions.",
     supportingText:
-      "I'm Varun Choursiya, a Computer Science graduate focused on Machine Learning, Applied AI, and production-oriented software engineering. I build practical applications, experiment with intelligent systems, and document what I learn.",
-    meta: [
-      { label: "Degree", value: "B.Tech CSE · 2022–2026" },
-      { label: "Focus", value: "ML · Applied AI · Backend · MLOps" },
-      { label: "Based in", value: "Indore, India" },
-    ],
-    actions: {
-      projects: { label: "Explore Projects", href: "/#projects" },
-      research: { label: "Research & Writing", href: "/#research" },
-      github: { label: "GitHub", href: "https://github.com/varun-choursiya" },
-      resume: { label: "Download Resume", href: "/Varun_Choursiya_Resume.pdf" },
-    },
+      "I build software and AI/ML solutions that solve practical problems, explore emerging technologies, and contribute to the developer ecosystem.",
+    portrait: "/portrait.jpg",
+    portraitAlt:
+      "Studio portrait of Varun Choursiya, Python Developer and AI/ML Engineer, with a dark monitor reading Build. Learn. Grow.",
+    portraitWidth: 1024,
+    portraitHeight: 1024,
+    primaryCta: { label: "Explore My Work", href: "/#projects" },
+    secondaryCta: { label: "Let's Connect", href: "/#contact" },
   },
 
   about: {
     eyebrow: "About",
-    title: "Engineering systems to understand how they actually work.",
-    portrait: "/portrait.jpg",
-    portraitAlt: "Portrait of Varun Choursiya",
+    title: "Focused on building reliable software and practical ML systems.",
     paragraphs: [
-      "I am a 2026 Computer Science and Engineering graduate from Sushila Devi Bansal College of Engineering, Indore. My work centers on the intersection of Machine Learning, Applied AI, and dependable software engineering.",
-      "Rather than stopping at model notebooks or isolated tutorials, I focus on taking ideas through data exploration, modeling, evaluation, backend API design, containerization, and usable interfaces. That habit shapes everything from classical ML pipelines to GenAI tools and full-stack web applications.",
-      "Right now, I am deepening my work in MLOps, applied AI experimentation, and technical writing — documenting both what succeeds and where models, data, or engineering choices fall short.",
+      "I completed my B.Tech in Computer Science and Engineering at Sushila Devi Bansal College of Engineering, Indore (2022–2026). My engineering focus centers on Python development, machine learning pipelines, and full-stack software engineering.",
+      "Across coursework and personal builds, I prioritize taking projects beyond isolated notebooks — designing APIs, evaluating models honestly against real trade-offs, packaging services with Docker, and shipping clean interfaces people can actually use.",
+      "I am actively building toward open-source contributions in the Python ecosystem and sharing technical write-ups as my projects and experiments mature. My objective is straightforward: keep sharpening core engineering fundamentals while contributing to dependable software and applied AI systems.",
     ],
     facts: [
       { label: "Name", value: "Varun Choursiya" },
-      { label: "Location", value: "Indore, Madhya Pradesh, India" },
+      { label: "Primary Focus", value: "Python · AI/ML · Software Engineering" },
       { label: "Education", value: "B.Tech CSE (2022–2026)" },
       { label: "Institution", value: "SDBCE, Indore" },
+      { label: "Location", value: "Indore, Madhya Pradesh, India" },
       { label: "CGPA", value: "7.88 / 10" },
-      {
-        label: "Interests",
-        value: "ML, Deep Learning, GenAI/LLMs, Applied Research, Backend & MLOps",
-      },
     ],
   },
 
   education: {
     eyebrow: "Education",
-    title: "Academic Foundation",
+    title: "Academic Background",
     institution: "Sushila Devi Bansal College of Engineering, Indore",
     degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
     duration: "2022 – 2026",
     cgpa: "7.88 / 10",
     summary:
-      "Core academic grounding across computer science fundamentals, applied deep learning, natural language processing, and relational databases.",
+      "Undergraduate foundation across core computer science, applied deep learning, natural language processing, and relational database systems.",
     coursework: [
       "Applied Deep Learning",
       "Natural Language Processing (NLP)",
@@ -86,15 +78,19 @@ export const site = {
 
   socials: [
     { icon: "github", label: "GitHub", href: "https://github.com/varun-choursiya" },
-    { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/varun-choursiya-62b255266/" },
+    {
+      icon: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/varun-choursiya-62b255266/",
+    },
     { icon: "mail", label: "Email", href: "mailto:chourasiavarun16@gmail.com" },
   ],
 
   contact: {
     eyebrow: "Contact",
-    title: "Start a conversation",
+    title: "Let's Connect",
     subtitle:
-      "Open to Machine Learning Engineering, AI/ML Systems, Data Science, and Software Engineering opportunities, technical collaborations, and research discussions.",
+      "Open to Python development, AI/ML engineering, and software engineering roles, project collaborations, and technical conversations.",
     details: [
       {
         icon: "mail",
@@ -124,7 +120,7 @@ export const site = {
   },
 
   footer: {
-    tagline: "Machine Learning, Applied AI, and software engineering.",
+    tagline: "Python Developer · AI/ML Engineer · Software Developer",
     copyright: "Varun Choursiya. Built with React, Vite & Tailwind CSS.",
   },
 }

@@ -127,6 +127,17 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             return self._send_json(400, {"error": "Invalid JSON request body."})
 
+        # Honeypot spam check: real users never fill the hidden `website` field.
+        if str(payload.get("website", "")).strip():
+            return self._send_json(
+                200,
+                {
+                    "received": True,
+                    "delivered": True,
+                    "message": "Thanks! Your submission has been received.",
+                },
+            )
+
         name = _clean_header(payload.get("name", ""))
         email = _clean_header(payload.get("email", ""))
         message = str(payload.get("message", "")).strip()

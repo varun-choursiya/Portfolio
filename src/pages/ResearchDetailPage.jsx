@@ -1,17 +1,35 @@
 import { useEffect } from "react"
 import { ArrowLeft, ArrowUpRight, FileText, Github } from "lucide-react"
 import { getResearchBySlug } from "../data/research.js"
+import { site } from "../data/site.js"
 import { Link } from "../lib/router.jsx"
+import { applySeo } from "../lib/seo.js"
 import StatusBadge from "../components/StatusBadge.jsx"
 
 export default function ResearchDetailPage({ slug }) {
   const entry = getResearchBySlug(slug)
 
   useEffect(() => {
-    document.title = entry
-      ? `${entry.title} — Research & Experiments`
-      : "Research Entry Not Found — Varun Choursiya"
-  }, [entry])
+    if (entry) {
+      applySeo({
+        title: `${entry.title} — Research | Varun Choursiya`,
+        description: entry.problem || entry.motivation || "Applied AI research note by Varun Choursiya.",
+        path: `/research/${entry.slug}`,
+        type: "article",
+        breadcrumbs: [
+          { name: "Home", url: `${site.domain}/` },
+          { name: "Research", url: `${site.domain}/#research` },
+          { name: entry.title, url: `${site.domain}/research/${entry.slug}` },
+        ],
+      })
+    } else {
+      applySeo({
+        title: "Research Entry Not Found — Varun Choursiya",
+        description: "The requested research entry could not be found.",
+        path: `/research/${slug}`,
+      })
+    }
+  }, [entry, slug])
 
   if (!entry) {
     return (

@@ -1,11 +1,16 @@
 import { useEffect } from "react"
 import { ArrowLeft } from "lucide-react"
 import { Link } from "../lib/router.jsx"
+import { applySeo } from "../lib/seo.js"
 
 export default function NotFoundPage({ path }) {
   useEffect(() => {
-    document.title = "Page Not Found — Varun Choursiya"
-  }, [])
+    applySeo({
+      title: "Page Not Found — Varun Choursiya",
+      description: "The requested page could not be found.",
+      path: path || "/404",
+    })
+  }, [path])
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-28 text-center">

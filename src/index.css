@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -27,22 +25,37 @@
   }
 
   ::selection {
-    background-color: rgba(134, 171, 118, 0.28);
-    color: #edf0ec;
+    background-color: rgba(214, 168, 110, 0.28);
+    color: #f4f3ef;
   }
 }
 
 @layer utilities {
   .editorial-grid {
     background-image:
-      linear-gradient(to right, rgba(237, 240, 236, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(237, 240, 236, 0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, rgba(244, 243, 239, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 243, 239, 0.028) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-ink;
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-ink;
   }
+}
+
+@keyframes scroll-cue {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

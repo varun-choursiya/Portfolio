@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail } from "lucide-react"
-import { site } from "../data/site.js"
+import { site as staticSite } from "../data/site.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
 
 const iconMap = {
   github: Github,
@@ -8,9 +9,11 @@ const iconMap = {
 }
 
 export default function SocialLinks({ compact = false }) {
+  const { data } = usePortfolio()
+  const socials = data?.site?.socials || staticSite.socials
   return (
     <ul className="flex flex-wrap items-center gap-2.5">
-      {site.socials.map((social) => {
+      {socials.map((social) => {
         const Icon = iconMap[social.icon]
         if (!Icon) return null
         const isExternal = social.href.startsWith("http")

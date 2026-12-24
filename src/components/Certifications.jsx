@@ -1,5 +1,6 @@
 import { ArrowUpRight, Award, Sparkles, Trophy } from "lucide-react"
 import { recognitionData } from "../data/recognition.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
 import SectionHeading from "./SectionHeading.jsx"
 
 function CategoryIcon({ category }) {
@@ -9,18 +10,19 @@ function CategoryIcon({ category }) {
 }
 
 export default function Certifications() {
+  const { data } = usePortfolio()
+  const items = data.achievements || []
   return (
     <section id="achievements" className="scroll-mt-20 border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="08"
           eyebrow={recognitionData.eyebrow}
           title={recognitionData.title}
           subtitle={recognitionData.subtitle}
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {recognitionData.items.map((item) => (
+          {items.map((item) => (
             <article
               key={`${item.title}-${item.issuer}`}
               className="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-border-strong"

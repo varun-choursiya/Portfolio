@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react"
 import { Download, Menu, X } from "lucide-react"
-import { site } from "../data/site.js"
+import { site as staticSite } from "../data/site.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
 import { Link, useRouter } from "../lib/router.jsx"
 
 export default function Navbar() {
+  const { data } = usePortfolio()
+  const site = data?.site || staticSite
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { path, hash } = useRouter()
+  const [activeSection, setActiveSection] = useState("home")
+  const { path } = useRouter()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -15,19 +19,53 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  function isActive(href) {
-    if (href.startsWith("/#")) {
-      return path === "/" && hash === href.slice(1)
+  // Track visible homepage section for active nav indicator
+  useEffect(() => {
+    if (path !== "/") return undefined
+    const ids = site.nav.map((item) => item.sectionId).filter(Boolean)
+    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
+    if (elements.length === 0) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id)
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [path])
+
+  function isActive(item) {
+    if (path === "/") {
+      return activeSection === item.sectionId
     }
-    return path === href || path.startsWith(`${href}/`)
+    if (item.sectionId === "projects" && path.startsWith("/projects/")) return true
+    if (item.sectionId === "open-source" && path.startsWith("/open-source")) return true
+    if (
+      item.sectionId === "publications" &&
+      (path.startsWith("/publications") || path.startsWith("/journal"))
+    ) {
+      return true
+    }
+    return false
   }
 
   return (
     <header
-      className={`sticky top-0 z-30 border-b transition-colors ${
+      className={`sticky top-0 z-30 border-b transition-colors duration-200 ${
         scrolled
-          ? "border-border bg-background/90 backdrop-blur-md"
-          : "border-transparent bg-background/80 backdrop-blur-sm"
+          ? "border-border bg-background/88 backdrop-blur-md"
+          : "border-transparent bg-background/70 backdrop-blur-sm"
       }`}
     >
       <a href="#main-content" className="skip-link">
@@ -42,41 +80,51 @@ export default function Navbar() {
           to="/"
           className="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded border border-primary/40 bg-primary/10 font-mono text-xs font-semibold text-primary">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong bg-surface font-mono text-[11px] font-semibold text-silver">
             {site.brandShort}
           </span>
           <span className="font-display">{site.brand}</span>
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-5 lg:flex">
-          {site.nav.map((item) => (
-            <li key={item.href}>
-              <Link
-                to={item.href}
-                className={`text-xs font-medium tracking-wide transition-colors hover:text-primary ${
-                  isActive(item.href) ? "text-primary" : "text-muted"
-                }`}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-6 lg:flex lg:gap-7">
+          {site.nav.map((item) => {
+            const active = isActive(item)
+            return (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative whitespace-nowrap py-1 text-[13px] font-medium transition-colors hover:text-foreground ${
+                    active ? "text-foreground" : "text-muted"
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span
+                      className="absolute inset-x-0 -bottom-[2px] h-[1.5px] rounded-full bg-primary"
+                      aria-hidden="true"
+                    />
+                  )}
+                </Link>
+              </li>
+            )
+          })}
         </ul>
 
         {/* Desktop resume CTA */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={site.resumePath}
             download="Varun_Choursiya_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
           >
             <Download size={13} aria-hidden="true" />
             Resume
           </a>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile / tablet menu button */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -89,23 +137,27 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile menu drawer */}
+      {/* Mobile / tablet menu drawer */}
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
+        <div id="mobile-nav" className="border-t border-border bg-background/95 backdrop-blur-md lg:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  to={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-surface hover:text-primary ${
-                    isActive(item.href) ? "bg-surface text-primary" : "text-muted"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {site.nav.map((item) => {
+              const active = isActive(item)
+              return (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-surface hover:text-foreground ${
+                      active ? "bg-surface text-primary" : "text-muted"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
             <li className="mt-2 border-t border-border pt-3">
               <a
                 href={site.resumePath}

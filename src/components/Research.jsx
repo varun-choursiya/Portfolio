@@ -18,7 +18,7 @@ export default function Research() {
     <section id="research" className="scroll-mt-20 border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="04"
+          index="06"
           eyebrow={researchData.eyebrow}
           title={researchData.title}
           subtitle={researchData.subtitle}

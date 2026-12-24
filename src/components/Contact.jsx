@@ -9,8 +9,8 @@ import {
   MapPin,
   Send,
 } from "lucide-react"
-import { site } from "../data/site.js"
-import CubeBackground3D from "./CubeBackground3D.jsx"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
+import DataParticlesBackground from "./DataParticlesBackground.jsx"
 import SectionHeading from "./SectionHeading.jsx"
 
 const iconMap = {
@@ -21,8 +21,9 @@ const iconMap = {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/contact"
 
-function buildMailtoHref(name, email, message) {
+function buildMailtoHref(targetEmail, name, email, message) {
   const subject = encodeURIComponent(
     name ? `Portfolio Inquiry from ${name}` : "Portfolio Inquiry"
   )
@@ -36,14 +37,14 @@ function buildMailtoHref(name, email, message) {
       .filter(Boolean)
       .join("\n")
   )
-  return `mailto:${site.email}?subject=${subject}&body=${body}`
+  return `mailto:${targetEmail}?subject=${subject}&body=${body}`
 }
 
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/contact"
-
 export default function Contact() {
+  const { data } = usePortfolio()
+  const site = data.site
   const { contact } = site
-  const [form, setForm] = useState({ name: "", email: "", message: "" })
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState("idle") // idle | loading | success | unavailable | error
   const [feedback, setFeedback] = useState("")
@@ -76,6 +77,15 @@ export default function Contact() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+
+    // Honeypot check — silently ignore automated bot submissions
+    if (form.website.trim() !== "") {
+      setStatus("success")
+      setFeedback("Thanks! Your submission has been received.")
+      setForm({ name: "", email: "", message: "", website: "" })
+      return
+    }
+
     const validation = validate(form)
     if (Object.keys(validation).length > 0) {
       setErrors(validation)
@@ -99,6 +109,7 @@ export default function Contact() {
           name: form.name.trim(),
           email: form.email.trim(),
           message: form.message.trim(),
+          website: form.website,
         }),
       })
 
@@ -118,8 +129,6 @@ export default function Contact() {
         return
       }
 
-      // Support both custom /api/contact (`delivered: true`) and external form
-      // services configured via VITE_CONTACT_ENDPOINT (`ok: true` / `success: true`).
       const delivered =
         data?.delivered === true ||
         (CONTACT_ENDPOINT !== "/api/contact" &&
@@ -128,12 +137,12 @@ export default function Contact() {
       if (delivered) {
         setStatus("success")
         setFeedback(data?.message || "Your message has been delivered. I'll reply soon.")
-        setForm({ name: "", email: "", message: "" })
+        setForm({ name: "", email: "", message: "", website: "" })
       } else {
         setStatus("unavailable")
         setFeedback(
           data?.message ||
-            "Your form was validated, but automated email delivery is not configured on this server yet. Please send it directly via your email client below."
+            "Automated email delivery is not configured on this server yet. Please click below to send your message directly from your email client."
         )
       }
     } catch {
@@ -144,38 +153,39 @@ export default function Contact() {
     }
   }
 
-  const mailtoFallback = buildMailtoHref(form.name.trim(), form.email.trim(), form.message.trim())
+  const mailtoFallback = buildMailtoHref(
+    site.email,
+    form.name.trim(),
+    form.email.trim(),
+    form.message.trim()
+  )
 
   return (
     <section id="contact" className="relative scroll-mt-20 overflow-hidden py-20 md:py-24">
-      {/* Subtle slower echo of the 3D cube in the Contact section */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <CubeBackground3D
-          className="absolute -left-[180px] bottom-[-140px] h-[460px] w-[460px] opacity-30 lg:opacity-45"
-          scale={0.95}
-          speed={0.55}
+        <DataParticlesBackground
+          className="absolute inset-0 h-full w-full opacity-70"
+          variant="subtle"
           interactive={false}
-          accentStrength={0.7}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="10"
+          index="08"
           eyebrow={contact.eyebrow}
           title={contact.title}
           subtitle={contact.subtitle}
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          {/* Contact details (no phone number publicly displayed) */}
           <ul className="space-y-3 lg:col-span-5">
             {contact.details.map((item) => {
               const Icon = iconMap[item.icon] || Mail
               const isExternal = item.href?.startsWith("http")
               const inner = (
-                <div className="flex items-center gap-4 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary/50">
+                <div className="flex items-center gap-4 rounded-xl border border-border bg-surface/90 p-5 backdrop-blur-sm transition-colors hover:border-primary/50">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-card text-primary">
                     <Icon size={17} aria-hidden="true" />
                   </span>
@@ -209,12 +219,25 @@ export default function Contact() {
             })}
           </ul>
 
-          {/* Contact form with validation, loading, honest error/unavailable states, and mailto fallback */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-xl border border-border bg-surface p-6 sm:p-8 lg:col-span-7"
+            className="rounded-xl border border-border bg-surface/90 p-6 backdrop-blur-sm sm:p-8 lg:col-span-7"
           >
+            {/* Honeypot spam protection field — hidden from humans & assistive tech */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={handleChange}
+              />
+            </div>
+
             <div className="grid gap-5">
               <div>
                 <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-foreground">
@@ -277,7 +300,7 @@ export default function Contact() {
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  placeholder="Share context about the role, project, or research topic..."
+                  placeholder="Share context about the role, project, or collaboration..."
                   className="w-full resize-y rounded-md border border-border-strong bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle focus:border-primary focus:outline-none"
                 />
                 {errors.message && (
@@ -342,17 +365,6 @@ export default function Contact() {
                   </div>
                 </div>
               )}
-
-              <p className="text-[11px] leading-relaxed text-subtle">
-                Prefer direct email? Reach out at{" "}
-                <a
-                  href={`mailto:${site.email}`}
-                  className="text-muted underline underline-offset-2 hover:text-primary"
-                >
-                  {site.email}
-                </a>
-                .
-              </p>
             </div>
           </form>
         </div>

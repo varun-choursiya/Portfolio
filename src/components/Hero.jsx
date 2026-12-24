@@ -1,108 +1,140 @@
-import { ArrowRight, BookOpen, Download, Github } from "lucide-react"
-import { site } from "../data/site.js"
+import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react"
 import { Link } from "../lib/router.jsx"
-import CubeBackground3D from "./CubeBackground3D.jsx"
-import HeroSystemsDiagram from "./HeroSystemsDiagram.jsx"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
+import DataParticlesBackground from "./DataParticlesBackground.jsx"
 
 export default function Hero() {
+  const { data } = usePortfolio()
+  const site = data.site
   const { hero } = site
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-border py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden border-b border-border pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20"
     >
-      {/* Ambient Resend-inspired 3D rotating segmented cube background */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        {/* Subtle grid fading out from center-right */}
-        <div className="editorial-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_75%_at_70%_45%,black,transparent)]" />
-        {/* Soft sage atmospheric depth behind the cube */}
-        <div className="absolute right-[8%] top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-primary/[0.06] blur-[100px]" />
-        {/* 3D animated cube */}
-        <CubeBackground3D
-          className="absolute -right-[140px] top-1/2 h-[540px] w-[540px] -translate-y-1/2 opacity-40 sm:-right-[90px] sm:h-[620px] sm:w-[620px] sm:opacity-65 lg:-right-[40px] lg:h-[720px] lg:w-[720px] lg:opacity-90"
-          scale={1.08}
-          speed={0.95}
-          accentStrength={1}
-        />
-        {/* Left-to-right vignette so headline copy always stays crisp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent lg:via-background/50" />
+      {/* Premium Data Particles Background — calm left, flowing wave structure right */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="editorial-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_75%_80%_at_72%_45%,black,transparent)]" />
+        <DataParticlesBackground className="absolute inset-0 h-full w-full" variant="hero" />
+        {/* Soft left scrim guarantees crisp headline contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/45 to-transparent lg:from-background/85 lg:via-background/35" />
+        {/* Subtle bottom edge blend */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10">
-        {/* Copy column */}
-        <div className="lg:col-span-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary sm:text-xs">
-            {hero.eyebrow}
-          </p>
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left column: clear identity & CTA */}
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">
+              {hero.name}
+            </p>
+            <p className="mt-2 text-sm font-medium text-silver sm:text-base">
+              {hero.title}
+            </p>
 
-          <h1 className="mt-5 text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[54px]">
-            {hero.headline}
-          </h1>
+            <h1 className="mt-5 text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[54px]">
+              {hero.headline}
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-[17px]">
-            {hero.supportingText}
-          </p>
+            <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-[17px]">
+              {hero.supportingText}
+            </p>
 
-          {/* Primary actions */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to={hero.actions.projects.href}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-hover"
-            >
-              {hero.actions.projects.label}
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                to={hero.primaryCta.href}
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-hover"
+              >
+                {hero.primaryCta.label}
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
 
-            <Link
-              to={hero.actions.research.href}
-              className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
-            >
-              <BookOpen size={15} aria-hidden="true" />
-              {hero.actions.research.label}
-            </Link>
+              <Link
+                to={hero.secondaryCta.href}
+                className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface/90 px-5 py-2.5 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:border-primary/60 hover:text-primary"
+              >
+                {hero.secondaryCta.label}
+              </Link>
 
-            <a
-              href={hero.actions.github.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
-            >
-              <Github size={15} aria-hidden="true" />
-              {hero.actions.github.label}
-            </a>
+              <a
+                href={site.resumePath}
+                download="Varun_Choursiya_Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              >
+                <Download size={14} aria-hidden="true" />
+                Resume
+              </a>
+            </div>
 
-            <a
-              href={hero.actions.resume.href}
-              download="Varun_Choursiya_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
-            >
-              <Download size={15} aria-hidden="true" />
-              {hero.actions.resume.label}
-            </a>
+            {/* Verified profile & direct links */}
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border/80 pt-6">
+              <a
+                href={site.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-foreground"
+              >
+                <Github size={15} aria-hidden="true" />
+                github.com/{site.githubUsername}
+              </a>
+              <span className="text-border-strong" aria-hidden="true">/</span>
+              <a
+                href={site.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-foreground"
+              >
+                <Linkedin size={15} aria-hidden="true" />
+                LinkedIn
+              </a>
+              <span className="hidden text-border-strong sm:inline" aria-hidden="true">/</span>
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-foreground"
+              >
+                <Mail size={15} aria-hidden="true" />
+                {site.email}
+              </a>
+            </div>
           </div>
 
-          {/* Grounded metadata row (no fabricated counters) */}
-          <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-3">
-            {hero.meta.map((item) => (
-              <div key={item.label}>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
-                  {item.label}
-                </dt>
-                <dd className="mt-1 text-sm font-medium text-foreground/95">
-                  {item.value}
-                </dd>
+          {/* Right column: editorial portrait framed cleanly over the data-particle field */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <figure className="w-full max-w-[320px] sm:max-w-[360px]">
+              <div className="overflow-hidden rounded-2xl border border-border-strong/90 bg-surface/80 p-2 backdrop-blur-sm">
+                <div className="aspect-square w-full overflow-hidden rounded-xl bg-card">
+                  <img
+                    src={hero.portrait}
+                    alt={hero.portraitAlt}
+                    width={hero.portraitWidth}
+                    height={hero.portraitHeight}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
               </div>
-            ))}
-          </dl>
+              <figcaption className="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-subtle">
+                <span>Indore, India</span>
+                <span>B.Tech CSE · 2022–2026</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
-        {/* Technical visual column */}
-        <div className="lg:col-span-5">
-          <HeroSystemsDiagram />
+        {/* Subtle scroll indicator */}
+        <div className="mt-14 hidden justify-center lg:flex">
+          <Link
+            to="/#about"
+            aria-label="Scroll to About section"
+            className="inline-flex flex-col items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-subtle transition-colors hover:text-foreground"
+          >
+            <span>Scroll</span>
+            <ArrowDown size={13} className="animate-scroll-cue" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

@@ -1,8 +1,9 @@
 import { useEffect } from "react"
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react"
-import { getArticleBySlug } from "../data/journal.js"
-import { getProjectBySlug } from "../data/projects.js"
+import { usePortfolio } from "../lib/portfolioContext.jsx"
+import { site } from "../data/site.js"
 import { Link } from "../lib/router.jsx"
+import { applySeo } from "../lib/seo.js"
 import CodeBlock from "../components/CodeBlock.jsx"
 
 function renderBlock(block, idx) {
@@ -77,44 +78,62 @@ function renderBlock(block, idx) {
 }
 
 export default function ArticleDetailPage({ slug }) {
-  const article = getArticleBySlug(slug)
+  const { data } = usePortfolio()
+  const article = (data.publications || []).find((a) => a.slug === slug) ?? null
 
   useEffect(() => {
-    document.title = article
-      ? `${article.title} — Engineering Journal`
-      : "Article Not Found — Varun Choursiya"
-  }, [article])
+    if (article) {
+      applySeo({
+        title: `${article.title} — Publications | Varun Choursiya`,
+        description: article.description,
+        path: `/publications/${article.slug}`,
+        type: "article",
+        breadcrumbs: [
+          { name: "Home", url: `${site.domain}/` },
+          { name: "Publications", url: `${site.domain}/publications` },
+          { name: article.title, url: `${site.domain}/publications/${article.slug}` },
+        ],
+      })
+    } else {
+      applySeo({
+        title: "Publication Not Found — Varun Choursiya",
+        description: "The requested publication could not be found.",
+        path: `/publications/${slug}`,
+      })
+    }
+  }, [article, slug])
 
   if (!article) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-24">
-        <h1 className="text-2xl font-semibold text-foreground">Article not found</h1>
+        <h1 className="text-2xl font-semibold text-foreground">Publication not found</h1>
         <p className="mt-2 text-sm text-muted">
-          No journal entry matches &ldquo;{slug}&rdquo;.
+          No publication matches &ldquo;{slug}&rdquo;.
         </p>
         <Link
-          to="/journal"
+          to="/publications"
           className="mt-6 inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground hover:border-primary/60 hover:text-primary"
         >
           <ArrowLeft size={14} aria-hidden="true" />
-          Back to Engineering Journal
+          Back to Publications
         </Link>
       </div>
     )
   }
 
+  const allProjects = [...(data.projects || []), ...(data.archivedProjects || [])]
   const related = (article.relatedProjects || [])
-    .map((pSlug) => getProjectBySlug(pSlug))
+    .map((pSlug) => allProjects.find((p) => p.slug === pSlug))
     .filter(Boolean)
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
       <Link
-        to="/journal"
+        to="/publications"
         className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-primary"
       >
         <ArrowLeft size={13} aria-hidden="true" />
-        Back to Engineering Journal
+        Back to Publications
       </Link>
 
       <header className="mt-8 border-b border-border pb-8">
@@ -154,7 +173,28 @@ export default function ArticleDetailPage({ slug }) {
       )}
 
       <div className="mt-8 max-w-prose">
-        {(article.content || []).map((block, idx) => renderBlock(block, idx))}
+        {article.externalUrl ? (
+          <div className="rounded-xl border border-border bg-surface p-6">
+            <p className="text-sm leading-relaxed text-muted">
+              This article is originally published on{" "}
+              <strong className="text-foreground">
+                {article.publication || article.platform || "Hashnode"}
+              </strong>
+              . To avoid duplicate copies, please read the full article at its original source.
+            </p>
+            <a
+              href={article.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-hover"
+            >
+              Read Article on {article.platform || "Hashnode"}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+        ) : (
+          (article.content || []).map((block, idx) => renderBlock(block, idx))
+        )}
       </div>
 
       {(related.length > 0 || article.githubLinks?.length > 0) && (

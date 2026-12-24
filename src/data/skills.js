@@ -1,70 +1,86 @@
 // ============================================================================
-// TECHNICAL SKILLS — CATEGORIZED, NO ARBITRARY PERCENTAGE BARS
-// Only include technologies demonstrated in projects, coursework, or credentials.
+// TECHNICAL SKILLS — HONEST PROFICIENCY TIERS, NO PERCENTAGE BARS
+// Allowed levels: "Core" | "Working Knowledge" | "Foundational"
+// Only include technologies verified in existing projects, coursework, or resume.
 // ============================================================================
+
+export const proficiencyLegend = [
+  {
+    level: "Core",
+    description: "Used frequently across projects and technical workflows.",
+  },
+  {
+    level: "Working Knowledge",
+    description: "Applied directly in implemented projects or credentials.",
+  },
+  {
+    level: "Foundational",
+    description: "Coursework or early hands-on familiarity; actively deepening.",
+  },
+]
 
 export const skillsData = {
   eyebrow: "Technical Skills",
-  title: "Tools & Technologies",
+  title: "Capabilities & Tools",
   subtitle:
-    "Organized by engineering domain rather than arbitrary proficiency scores. Every item reflects coursework, credentials, or hands-on project work.",
+    "Grouped by engineering area with honest proficiency tiers rather than arbitrary percentages.",
   categories: [
     {
-      id: "programming",
-      title: "Programming",
+      id: "programming-data",
+      title: "Programming & Data",
       icon: "code",
-      description: "Core languages used across ML pipelines, scripting, web UIs, and systems code.",
-      items: ["Python", "SQL", "JavaScript", "C/C++"],
+      description: "Core languages and libraries for data processing, scripting, and querying.",
+      items: [
+        { name: "Python", level: "Core" },
+        { name: "Pandas", level: "Core" },
+        { name: "NumPy", level: "Core" },
+        { name: "SQL", level: "Working Knowledge" },
+        { name: "JavaScript", level: "Working Knowledge" },
+        { name: "C / C++", level: "Foundational" },
+      ],
     },
     {
-      id: "data-science",
-      title: "Data Science",
-      icon: "barChart",
-      description: "Data preparation, exploratory analysis, statistical reasoning, and BI reporting.",
-      items: ["Pandas", "NumPy", "EDA", "Statistics", "Power BI", "Tableau"],
-    },
-    {
-      id: "machine-learning",
-      title: "Machine Learning",
+      id: "ml-ai",
+      title: "Machine Learning & AI",
       icon: "cpu",
-      description: "Supervised modeling, pipeline design, validation, and error-tradeoff analysis.",
-      items: ["Scikit-learn", "Model Evaluation", "Feature Engineering"],
+      description: "Classical ML, neural modeling, vision pipelines, and LLM integration.",
+      items: [
+        { name: "Machine Learning", level: "Working Knowledge" },
+        { name: "Scikit-learn", level: "Working Knowledge" },
+        { name: "TensorFlow", level: "Working Knowledge" },
+        { name: "Computer Vision", level: "Working Knowledge" },
+        { name: "GenAI / LLM Fundamentals", level: "Working Knowledge" },
+        { name: "Deep Learning", level: "Foundational" },
+        { name: "NLP", level: "Foundational" },
+      ],
     },
     {
-      id: "deep-learning",
-      title: "Deep Learning & Computer Vision",
-      icon: "layers",
-      description: "Neural architectures and controlled-dataset visual recognition workflows.",
-      items: ["TensorFlow", "CNNs", "OpenCV"],
-    },
-    {
-      id: "generative-ai",
-      title: "Generative AI",
-      icon: "sparkles",
-      description: "LLM application integration and NLP text workflows.",
-      items: ["LLMs", "Gemini API", "NLP"],
-      // Editable note: Add "RAG" once a verified RAG project is added to projects.js.
-    },
-    {
-      id: "backend",
-      title: "Backend",
+      id: "backend-swe",
+      title: "Backend & Software Engineering",
       icon: "server",
-      description: "API design, model-serving endpoints, and code execution services.",
-      items: ["FastAPI", "Flask", "Node.js", "REST APIs"],
+      description: "APIs, frontend interfaces, version control, and containerized serving.",
+      items: [
+        { name: "FastAPI", level: "Working Knowledge" },
+        { name: "REST APIs", level: "Working Knowledge" },
+        { name: "React", level: "Working Knowledge" },
+        { name: "Flask", level: "Working Knowledge" },
+        { name: "Git & GitHub", level: "Core" },
+        { name: "Docker", level: "Foundational" },
+        { name: "Docker Compose", level: "Foundational" },
+        { name: "Node.js", level: "Foundational" },
+      ],
     },
     {
-      id: "frontend",
-      title: "Frontend",
-      icon: "layout",
-      description: "Responsive single-page interfaces and interactive data/developer tools.",
-      items: ["React", "HTML", "CSS"],
-    },
-    {
-      id: "deployment",
-      title: "Deployment & Tools",
-      icon: "container",
-      description: "Containerized multi-service setups, version control, and interactive ML apps.",
-      items: ["Docker", "Docker Compose", "Git", "GitHub", "Streamlit"],
+      id: "analytics-viz",
+      title: "Analytics & Visualization",
+      icon: "barChart",
+      description: "Exploratory analysis, dashboards, and interactive ML frontends.",
+      items: [
+        { name: "Data Analysis", level: "Working Knowledge" },
+        { name: "Power BI", level: "Working Knowledge" },
+        { name: "Streamlit", level: "Working Knowledge" },
+        { name: "Tableau", level: "Foundational" },
+      ],
     },
   ],
 }

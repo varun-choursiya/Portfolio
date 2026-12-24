@@ -88,8 +88,12 @@ export function useRouter() {
 export function matchRoute(path) {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path
 
+  if (clean === "/admin" || clean.startsWith("/admin/")) {
+    const section = clean === "/admin" ? "overview" : clean.slice("/admin/".length).split("/")[0]
+    return { name: "admin", section }
+  }
   if (clean === "/") return { name: "home" }
-  if (clean === "/journal") return { name: "journal" }
+  if (clean === "/publications" || clean === "/journal") return { name: "publications" }
   if (clean === "/open-source") return { name: "open-source" }
 
   const projectMatch = clean.match(/^\/projects\/([^/]+)$/)
@@ -98,8 +102,8 @@ export function matchRoute(path) {
   const researchMatch = clean.match(/^\/research\/([^/]+)$/)
   if (researchMatch) return { name: "research", slug: decodeURIComponent(researchMatch[1]) }
 
-  const articleMatch = clean.match(/^\/journal\/([^/]+)$/)
-  if (articleMatch) return { name: "article", slug: decodeURIComponent(articleMatch[1]) }
+  const pubMatch = clean.match(/^\/(?:publications|journal)\/([^/]+)$/)
+  if (pubMatch) return { name: "article", slug: decodeURIComponent(pubMatch[1]) }
 
   return { name: "not-found", path: clean }
 }

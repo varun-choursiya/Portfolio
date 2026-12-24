@@ -1,17 +1,18 @@
 // ============================================================================
 // OPEN SOURCE — VERIFIABLE REPOSITORIES & CONTRIBUTIONS ONLY
-// Do NOT add fabricated PR counts, star counts, or commit graphs.
+// Do NOT add fabricated PRs, stars, package downloads, or maintainer claims.
 // ============================================================================
 
 export const openSourceData = {
   eyebrow: "Open Source",
-  title: "Public Repositories & Contributions",
+  title: "Developer Ecosystem & Open Source",
   subtitle:
-    "My public GitHub profile and repositories. External pull requests and issues will be listed here only with verifiable links as they are made.",
+    "Public repositories under my GitHub account plus dedicated sections for Python packages, accepted contributions, documentation, and community work as they are completed.",
   profileUrl: "https://github.com/varun-choursiya",
   username: "varun-choursiya",
+  emptyNotice: "Currently exploring and contributing to the Python ecosystem.",
 
-  // Verified repositories associated with github.com/varun-choursiya
+  // Category 1: My Open-Source Projects (verified public repos)
   ownRepositories: [
     {
       name: "LinkBrandAI",
@@ -24,7 +25,7 @@ export const openSourceData = {
       name: "Criminal-face-detection",
       url: "https://github.com/varun-choursiya/Criminal-face-detection",
       description:
-        "Archived controlled-dataset computer vision experiment using OpenCV and CNNs (educational prototype only).",
+        "Archived controlled-dataset computer vision exercise using OpenCV and CNNs (educational prototype only).",
       topics: ["Python", "OpenCV", "CNN"],
     },
     {
@@ -47,20 +48,31 @@ export const openSourceData = {
     },
   ],
 
-  // External open-source contributions (populate only with verifiable links)
-  externalContributions: [
-    /*
+  // Category 2–5: External ecosystem contributions (empty until verifiable links exist)
+  categories: [
     {
-      repository: "owner/repo",
-      repoUrl: "https://github.com/owner/repo",
-      type: "Pull Request", // "Pull Request" | "Issue" | "Documentation"
-      title: "Short description",
-      link: "https://github.com/owner/repo/pull/123",
-      status: "Merged",
-      date: "YYYY-MM-DD",
+      id: "packages",
+      title: "Published Python Packages",
+      emptyText: "No PyPI packages published yet. Planned as reusable tooling matures.",
+      items: [],
     },
-    */
+    {
+      id: "accepted-prs",
+      title: "Accepted GitHub Contributions",
+      emptyText: "Currently exploring and contributing to the Python ecosystem.",
+      items: [],
+    },
+    {
+      id: "docs",
+      title: "Documentation Contributions",
+      emptyText: "Documentation fixes and guides will be listed here with verifiable links.",
+      items: [],
+    },
+    {
+      id: "community",
+      title: "Community Projects",
+      emptyText: "Collaborative open-source projects will appear here as participation grows.",
+      items: [],
+    },
   ],
-  pullRequests: [],
-  issuesResolved: [],
 }
