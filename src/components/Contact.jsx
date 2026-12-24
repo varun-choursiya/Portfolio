@@ -179,17 +179,17 @@ export default function Contact() {
           subtitle={contact.subtitle}
         />
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          <ul className="space-y-3 lg:col-span-5">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <ul className="min-w-0 space-y-3 lg:col-span-5">
             {contact.details.map((item) => {
               const Icon = iconMap[item.icon] || Mail
               const isExternal = item.href?.startsWith("http")
               const inner = (
-                <div className="flex items-center gap-4 rounded-xl border border-border bg-surface/90 p-5 backdrop-blur-sm transition-colors hover:border-primary/50">
+                <div className="flex min-w-0 items-center gap-4 overflow-hidden rounded-xl border border-border bg-surface/90 p-4 backdrop-blur-sm transition-colors hover:border-primary/50 sm:p-5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-card text-primary">
                     <Icon size={17} aria-hidden="true" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
                       {item.label}
                     </p>
@@ -200,14 +200,14 @@ export default function Contact() {
                 </div>
               )
               return (
-                <li key={item.label}>
+                <li key={item.label} className="min-w-0">
                   {item.href ? (
                     <a
                       href={item.href}
                       {...(isExternal
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="block"
+                      className="block min-w-0"
                     >
                       {inner}
                     </a>
@@ -222,7 +222,7 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-xl border border-border bg-surface/90 p-6 backdrop-blur-sm sm:p-8 lg:col-span-7"
+            className="w-full min-w-0 rounded-xl border border-border bg-surface/90 p-5 backdrop-blur-sm sm:p-8 lg:col-span-7"
           >
             {/* Honeypot spam protection field — hidden from humans & assistive tech */}
             <div className="hidden" aria-hidden="true">
@@ -310,11 +310,11 @@ export default function Contact() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                 >
                   {status === "loading" ? (
                     <>
@@ -331,7 +331,7 @@ export default function Contact() {
 
                 <a
                   href={mailtoFallback}
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border-strong bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary sm:w-auto"
                 >
                   <Mail size={15} aria-hidden="true" />
                   Open in Email Client
@@ -354,11 +354,11 @@ export default function Contact() {
                   className="flex items-start gap-2.5 rounded-lg border border-amber/40 bg-amber/10 p-3.5 text-xs leading-relaxed text-foreground"
                 >
                   <AlertCircle size={16} className="mt-0.5 shrink-0 text-amber" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0 flex-1 break-words">
                     <p>{feedback}</p>
                     <a
                       href={mailtoFallback}
-                      className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+                      className="mt-2 inline-flex items-center gap-1 break-all font-mono text-[11px] font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
                     >
                       Send via mailto:{site.email}
                     </a>
